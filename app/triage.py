@@ -24,6 +24,10 @@ def _sentences(text: str) -> list[str]:
     return [part.strip() for part in re.split(r"(?<=[.!?])\s+", text.strip()) if part.strip()]
 
 
+def _contains_term(text: str, term: str) -> bool:
+    return re.search(rf"(?<!\w){re.escape(term)}(?!\w)", text) is not None
+
+
 def triage_message(message: str) -> dict:
     clean = " ".join(message.split())
     if len(clean) < 12:
@@ -35,7 +39,7 @@ def triage_message(message: str) -> dict:
     route_scores: dict[str, int] = {}
 
     for label, (weight, route, terms) in RULES.items():
-        matches = [term for term in terms if term in lowered]
+        matches = [term for term in terms if _contains_term(lowered, term)]
         if not matches:
             continue
         score += weight

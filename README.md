@@ -1,10 +1,10 @@
 # SignalDesk AI Triage
 
-SignalDesk turns an unstructured support message into a priority, recommended route, concise summary, and human-readable decision trace. The demo favors transparent deterministic scoring so every outcome can be tested and audited; the same API boundary can later accept an LLM-backed classifier.
+SignalDesk turns an unstructured support message into a priority, recommended route, concise summary, and human-readable decision trace. The demo favors deterministic scoring so every outcome can be tested and audited; the same API boundary can later accept an LLM-backed classifier.
 
 ## Why it exists
 
-Support teams need speed, but opaque automation can hide why a message was escalated. SignalDesk keeps a person in control by exposing the signals behind each recommendation.
+Support teams need speed, but opaque automation can hide why a message was escalated. SignalDesk keeps a person in control by exposing the matched signals behind each recommendation.
 
 ## Stack
 

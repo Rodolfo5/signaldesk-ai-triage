@@ -8,15 +8,46 @@ function updateCount() {
 }
 
 function render(data) {
-  result.innerHTML = `
-    <div class="result-head">
-      <span class="route">${data.route.replace("-", " ")}</span>
-      <span class="priority priority-${data.priority}">${data.priority}</span>
-    </div>
-    <div class="score"><strong>${data.score}</strong><span>/ 100<br>signal score</span></div>
-    <div class="summary"><small>Condensed request</small><p>${data.summary}</p></div>
-    <div class="reasons"><small>Decision trace</small>${data.reasons.map((reason) => `<p><i></i>${reason}</p>`).join("")}</div>
-  `;
+  result.replaceChildren();
+
+  const head = document.createElement("div");
+  head.className = "result-head";
+  const route = document.createElement("span");
+  route.className = "route";
+  route.textContent = data.route.replace("-", " ");
+  const priority = document.createElement("span");
+  priority.className = `priority priority-${data.priority}`;
+  priority.textContent = data.priority;
+  head.append(route, priority);
+
+  const score = document.createElement("div");
+  score.className = "score";
+  const scoreValue = document.createElement("strong");
+  scoreValue.textContent = data.score;
+  const scoreLabel = document.createElement("span");
+  scoreLabel.append("/ 100", document.createElement("br"), "signal score");
+  score.append(scoreValue, scoreLabel);
+
+  const summary = document.createElement("div");
+  summary.className = "summary";
+  const summaryLabel = document.createElement("small");
+  summaryLabel.textContent = "Condensed request";
+  const summaryText = document.createElement("p");
+  summaryText.textContent = data.summary;
+  summary.append(summaryLabel, summaryText);
+
+  const reasons = document.createElement("div");
+  reasons.className = "reasons";
+  const reasonsLabel = document.createElement("small");
+  reasonsLabel.textContent = "Decision trace";
+  reasons.append(reasonsLabel);
+  data.reasons.forEach((reason) => {
+    const item = document.createElement("p");
+    item.append(document.createElement("i"), reason);
+    reasons.append(item);
+  });
+
+  result.append(head, score, summary, reasons);
 }
 
 form.addEventListener("submit", async (event) => {
@@ -34,7 +65,10 @@ form.addEventListener("submit", async (event) => {
     if (!response.ok) throw new Error("analysis_failed");
     render(await response.json());
   } catch {
-    result.innerHTML = '<p class="error">The message could not be analyzed. Check the API and try again.</p>';
+    const error = document.createElement("p");
+    error.className = "error";
+    error.textContent = "The message could not be analyzed. Check the API and try again.";
+    result.replaceChildren(error);
   } finally {
     submit.disabled = false;
     submit.querySelector("span").textContent = "Analyze signal";
@@ -48,4 +82,3 @@ document.querySelectorAll("[data-example]").forEach((button) => button.addEventL
   message.focus();
 }));
 updateCount();
-
